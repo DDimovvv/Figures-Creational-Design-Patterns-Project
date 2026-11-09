@@ -1,0 +1,23 @@
+#include "catch2/catch_all.hpp"
+#include "circle.h"
+#include <stdexcept>
+#include <numbers>
+#include <limits>
+
+constexpr double big = std::numeric_limits<double>::max();
+
+TEST_CASE("circle: perimeter is correct for valid radius", "[circle]") {
+    REQUIRE(Circle(1).perimeter() == 2 * std::numbers::pi);
+    REQUIRE(Circle(2.2).perimeter() == 2 * std::numbers::pi * 2.2);
+}
+
+TEST_CASE("circle: non-positive radius is rejected", "[circle]") {
+    REQUIRE_THROWS_AS(Circle(0), std::invalid_argument);
+    REQUIRE_THROWS_AS(Circle(-1), std::invalid_argument);
+}
+
+TEST_CASE("circle: perimeter overflow is handled in constructor",
+    "[circle]") {
+    REQUIRE_THROWS_AS(Circle(big / 2), std::overflow_error);
+    REQUIRE_THROWS_AS(Circle(big / std::numbers::pi), std::overflow_error);
+}

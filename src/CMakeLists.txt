@@ -1,17 +1,25 @@
-# Sample static library
-add_library(samplelib STATIC)
+#Static library
+add_library(figures_lib STATIC)
 
-set_target_properties(samplelib PROPERTIES OUTPUT_NAME "sample")
+set_target_properties(figures_lib PROPERTIES OUTPUT_NAME "figures_lib")
 
 target_sources(
-    samplelib
+    figures_lib
     PRIVATE
-        "library.cpp"
-        "library.h"
+        "validation.cpp"
+        "triangle.cpp"
+        "circle.cpp"
+        "rectangle.cpp"
+    PUBLIC
+        "validation.h"
+        "figure.h"
+        "triangle.h"
+        "circle.h"
+        "rectangle.h"
 )
 
 target_link_libraries(
-    samplelib
+    figures_lib
     PRIVATE
         myproject::build_options
         myproject::cxx_version
@@ -31,7 +39,7 @@ target_sources(
 target_link_libraries(
     application
     PRIVATE
-        samplelib
+        figures_lib
         myproject::build_options
         myproject::cxx_version
 )
