@@ -1,6 +1,7 @@
 #include "triangle.h"
 #include "validation.h"
 #include <stdexcept>
+#include <sstream>
 
 Triangle::Triangle(double aData, double bData, double cData) : a(aData), b(bData), c(cData) {
     validation::requirePositive(a, "side a");
@@ -16,4 +17,10 @@ Triangle::Triangle(double aData, double bData, double cData) : a(aData), b(bData
 
 double Triangle::perimeter() const {
 	return a + b + c;
+}
+
+std::string Triangle::toString() const {
+    std::ostringstream oss;
+    oss << "Triangle" << ' ' << a << ' ' << b << ' ' << c;
+    return oss.str();
 }

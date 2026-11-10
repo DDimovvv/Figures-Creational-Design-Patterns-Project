@@ -1,5 +1,7 @@
 #include "rectangle.h"
 #include "validation.h"
+#include <string>
+#include <sstream>
 
 Rectangle::Rectangle(double aData, double bData) : a(aData), b(bData) {
     validation::requirePositive(a, "side a");
@@ -10,4 +12,10 @@ Rectangle::Rectangle(double aData, double bData) : a(aData), b(bData) {
 
 double Rectangle::perimeter() const {
 	return 2 * (a + b);
+}
+
+std::string Rectangle::toString() const {
+    std::ostringstream oss;
+    oss << "Rectangle" << ' ' << a << ' ' << b;
+    return oss.str();
 }

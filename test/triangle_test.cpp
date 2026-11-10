@@ -34,3 +34,13 @@ TEST_CASE("triangle: perimeter overflow handled in constructor", "[triangle]") {
 	REQUIRE_THROWS_AS(Triangle(big, big, big), std::overflow_error);
 	REQUIRE_THROWS_AS(Triangle(big, big, 1), std::overflow_error);
 }
+
+TEST_CASE("triangle: toString returns correct string representation", "[triangle]") {
+	REQUIRE(Triangle(10, 20, 30).toString() == "Triangle 10 20 30");
+	REQUIRE(Triangle(1.5, 2.5, 3.5).toString() == "Triangle 1.5 2.5 3.5");
+}
+
+TEST_CASE("triangle: to_string preserves the order of the sides", "[triangle]") {
+	REQUIRE(Triangle(30, 10, 20).toString() == "Triangle 30 10 20");
+	REQUIRE(Triangle(20, 30, 10).toString() == "Triangle 20 30 10");
+}

@@ -16,8 +16,12 @@ TEST_CASE("circle: non-positive radius is rejected", "[circle]") {
     REQUIRE_THROWS_AS(Circle(-1), std::invalid_argument);
 }
 
-TEST_CASE("circle: perimeter overflow is handled in constructor",
-    "[circle]") {
+TEST_CASE("circle: perimeter overflow is handled in constructor", "[circle]") {
     REQUIRE_THROWS_AS(Circle(big / 2), std::overflow_error);
     REQUIRE_THROWS_AS(Circle(big / std::numbers::pi), std::overflow_error);
+}
+
+TEST_CASE("circle: toString returns correct string representation", "[circle]") {
+    REQUIRE(Circle(1).toString() == "Circle 1");
+    REQUIRE(Circle(0.5).toString() == "Circle 0.5");
 }

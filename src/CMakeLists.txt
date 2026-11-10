@@ -12,6 +12,7 @@ target_sources(
         "rectangle.cpp"
     PUBLIC
         "validation.h"
+        "string_convertible.h"
         "figure.h"
         "triangle.h"
         "circle.h"

@@ -21,8 +21,17 @@ TEST_CASE("rectangle: non-positive sides are rejected", "[rectangle]") {
     REQUIRE_THROWS_AS(Rectangle(10, 0), std::invalid_argument);
 }
 
-TEST_CASE("rectangle: perimeter overflow is handled in constructor",
-    "[rectangle]") {
+TEST_CASE("rectangle: perimeter overflow is handled in constructor","[rectangle]") {
     REQUIRE_THROWS_AS(Rectangle(big, big), std::overflow_error);
     REQUIRE_THROWS_AS(Rectangle(big, 1), std::overflow_error);
+}
+
+TEST_CASE("rectangle: toString returns correct string representation", "[rectangle]") {
+    REQUIRE(Rectangle(10, 20).toString() == "Rectangle 10 20");
+    REQUIRE(Rectangle(1.5, 2.5).toString() == "Rectangle 1.5 2.5");
+}
+
+TEST_CASE("rectangle: to_string preserves the order of the sides", "[rectangle]") {
+    REQUIRE(Rectangle(10, 20).toString() == "Rectangle 10 20");
+    REQUIRE(Rectangle(20, 10).toString() == "Rectangle 20 10");
 }

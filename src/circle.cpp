@@ -1,6 +1,7 @@
 #include "circle.h"
 #include "validation.h"
-#include<numbers>
+#include <numbers>
+#include <sstream>
 
 Circle::Circle(double rData) : r(rData) {
     validation::requirePositive(r, "radius");
@@ -10,4 +11,10 @@ Circle::Circle(double rData) : r(rData) {
 
 double Circle::perimeter() const {
 	return std::numbers::pi * 2 * r;
+}
+
+std::string Circle::toString() const {
+    std::ostringstream oss;
+    oss << "Circle" << ' ' << r;
+    return oss.str();
 }
