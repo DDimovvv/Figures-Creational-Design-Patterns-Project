@@ -13,6 +13,7 @@ target_sources(
     PUBLIC
         "validation.h"
         "string_convertible.h"
+        "cloneable.h"
         "figure.h"
         "triangle.h"
         "circle.h"

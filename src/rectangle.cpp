@@ -16,6 +16,10 @@ double Rectangle::perimeter() const {
 
 std::string Rectangle::toString() const {
     std::ostringstream oss;
-    oss << "Rectangle" << ' ' << a << ' ' << b;
+    oss << "rectangle" << ' ' << a << ' ' << b;
     return oss.str();
+}
+
+Figure* Rectangle::clone() const {
+    return new Rectangle(*this);
 }

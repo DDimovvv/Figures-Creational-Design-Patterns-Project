@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <numbers>
 #include <limits>
+#include <memory>
 
 constexpr double big = std::numeric_limits<double>::max();
 
@@ -22,6 +23,21 @@ TEST_CASE("circle: perimeter overflow is handled in constructor", "[circle]") {
 }
 
 TEST_CASE("circle: toString returns correct string representation", "[circle]") {
-    REQUIRE(Circle(1).toString() == "Circle 1");
-    REQUIRE(Circle(0.5).toString() == "Circle 0.5");
+    REQUIRE(Circle(1).toString() == "circle 1");
+    REQUIRE(Circle(0.5).toString() == "circle 0.5");
+}
+
+TEST_CASE("Circle: clone creates an equal copy", "[circle]") {
+    Circle original(1);
+    std::unique_ptr<Figure> copy(original.clone());
+
+    REQUIRE(copy->perimeter() == original.perimeter());
+    REQUIRE(copy->toString() == original.toString());
+}
+
+TEST_CASE("circle: clone returns a different object", "[circle]") {
+    Circle original(1);
+    std::unique_ptr<Figure> copy(original.clone());
+
+    REQUIRE(copy.get() != &original);
 }

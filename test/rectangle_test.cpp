@@ -27,11 +27,26 @@ TEST_CASE("rectangle: perimeter overflow is handled in constructor","[rectangle]
 }
 
 TEST_CASE("rectangle: toString returns correct string representation", "[rectangle]") {
-    REQUIRE(Rectangle(10, 20).toString() == "Rectangle 10 20");
-    REQUIRE(Rectangle(1.5, 2.5).toString() == "Rectangle 1.5 2.5");
+    REQUIRE(Rectangle(10, 20).toString() == "rectangle 10 20");
+    REQUIRE(Rectangle(1.5, 2.5).toString() == "rectangle 1.5 2.5");
 }
 
 TEST_CASE("rectangle: to_string preserves the order of the sides", "[rectangle]") {
-    REQUIRE(Rectangle(10, 20).toString() == "Rectangle 10 20");
-    REQUIRE(Rectangle(20, 10).toString() == "Rectangle 20 10");
+    REQUIRE(Rectangle(10, 20).toString() == "rectangle 10 20");
+    REQUIRE(Rectangle(20, 10).toString() == "rectangle 20 10");
+}
+
+TEST_CASE("rectangle: clone creates an equal copy", "[rectangle]") {
+    Rectangle original(10, 20);
+    std::unique_ptr<Figure> copy(original.clone());
+
+    REQUIRE(copy->perimeter() == original.perimeter());
+    REQUIRE(copy->toString() == original.toString());
+}
+
+TEST_CASE("rectangle: clone returns a different object", "[rectangle]") {
+    Rectangle original(10, 20);
+    std::unique_ptr<Figure> copy(original.clone());
+
+    REQUIRE(copy.get() != &original);
 }

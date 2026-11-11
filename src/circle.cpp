@@ -15,6 +15,10 @@ double Circle::perimeter() const {
 
 std::string Circle::toString() const {
     std::ostringstream oss;
-    oss << "Circle" << ' ' << r;
+    oss << "circle" << ' ' << r;
     return oss.str();
+}
+
+Figure* Circle::clone() const {
+    return new Circle(*this);
 }

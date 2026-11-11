@@ -21,6 +21,10 @@ double Triangle::perimeter() const {
 
 std::string Triangle::toString() const {
     std::ostringstream oss;
-    oss << "Triangle" << ' ' << a << ' ' << b << ' ' << c;
+    oss << "triangle" << ' ' << a << ' ' << b << ' ' << c;
     return oss.str();
+}
+
+Figure* Triangle::clone() const {
+    return new Triangle(*this);
 }
