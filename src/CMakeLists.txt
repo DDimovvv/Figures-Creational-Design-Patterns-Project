@@ -10,6 +10,7 @@ target_sources(
         "triangle.cpp"
         "circle.cpp"
         "rectangle.cpp"
+        "string_to_figure.cpp"
     PUBLIC
         "validation.h"
         "string_convertible.h"
@@ -18,6 +19,7 @@ target_sources(
         "triangle.h"
         "circle.h"
         "rectangle.h"
+        "string_to_figure.h"
 )
 
 target_link_libraries(

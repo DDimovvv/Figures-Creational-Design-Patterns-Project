@@ -15,7 +15,8 @@ target_sources(
     PRIVATE
         "triangle_test.cpp"
         "circle_test.cpp"
-        "rectangle_test.cpp")
+        "rectangle_test.cpp"
+        "string_to_figure_test.cpp")
 
 # Automatically register all tests
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)
