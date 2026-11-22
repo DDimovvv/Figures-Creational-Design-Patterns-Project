@@ -33,7 +33,7 @@ void excpectNoParameters(std::istringstream& iss){
 	}
 }
 
-Figure* StringToFigure::createFrom(std::string str) {
+Figure* StringToFigure::createFrom(const std::string& str) {
 	std::istringstream iss(str);
 	std::string name;
 	if (!(iss >> name)) {

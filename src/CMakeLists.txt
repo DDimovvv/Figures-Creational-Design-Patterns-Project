@@ -11,6 +11,8 @@ target_sources(
         "circle.cpp"
         "rectangle.cpp"
         "string_to_figure.cpp"
+        "random_figure_factory.cpp"
+        "stream_figure_factory.cpp"
     PUBLIC
         "validation.h"
         "string_convertible.h"
@@ -20,6 +22,10 @@ target_sources(
         "circle.h"
         "rectangle.h"
         "string_to_figure.h"
+        "figure_factory.h"
+        "random_figure_factory.h"
+        "stream_figure_factory.h"
+        
 )
 
 target_link_libraries(

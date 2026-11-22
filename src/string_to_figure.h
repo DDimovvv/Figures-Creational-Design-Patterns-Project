@@ -5,6 +5,6 @@
 
 class StringToFigure {
 public:
-	virtual Figure* createFrom(std::string representation);
+	virtual Figure* createFrom(const std::string& representation);
 	virtual ~StringToFigure() = default;
 };
