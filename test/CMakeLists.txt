@@ -18,7 +18,8 @@ target_sources(
         "rectangle_test.cpp"
         "string_to_figure_test.cpp" 
         "stream_figure_factory_test.cpp" 
-        "random_figure_factory_test.cpp")
+        "random_figure_factory_test.cpp" 
+        "abstract_figure_factory_test.cpp")
 
 # Automatically register all tests
 catch_discover_tests(unit-tests ADD_TAGS_AS_LABELS)

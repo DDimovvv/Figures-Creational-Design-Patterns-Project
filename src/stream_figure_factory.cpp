@@ -3,8 +3,23 @@
 #include <string>
 #include <stdexcept>
 
-StreamFigureFactory::StreamFigureFactory(std::istream& isData) : is(isData){
-	if (!(is)) {
+std::istream& dereference(const std::unique_ptr<std::istream>& stream) {
+	if (!stream) {
+		throw std::invalid_argument("null stream");
+	}
+	return *stream;
+}
+
+StreamFigureFactory::StreamFigureFactory(std::istream& isData)
+	: owned(), is(isData) {
+	if (!is) {
+		throw std::invalid_argument("invalid stream");
+	}
+}
+
+StreamFigureFactory::StreamFigureFactory(std::unique_ptr<std::istream> isData)
+	: owned(std::move(isData)), is(dereference(owned)) {
+	if (!is) {
 		throw std::invalid_argument("invalid stream");
 	}
 }

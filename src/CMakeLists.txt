@@ -13,6 +13,7 @@ target_sources(
         "string_to_figure.cpp"
         "random_figure_factory.cpp"
         "stream_figure_factory.cpp"
+        "abstract_figure_factory.cpp"
     PUBLIC
         "validation.h"
         "string_convertible.h"
@@ -25,7 +26,7 @@ target_sources(
         "figure_factory.h"
         "random_figure_factory.h"
         "stream_figure_factory.h"
-        
+        "abstract_figure_factory.h"
 )
 
 target_link_libraries(

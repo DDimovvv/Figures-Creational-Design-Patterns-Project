@@ -3,7 +3,7 @@
 #include "figure_factory.h"
 #include <random>
 
-class RandomFigureFactory : FigureFactory {
+class RandomFigureFactory : public FigureFactory {
 public:
 	RandomFigureFactory();
 	virtual Figure* create() override;

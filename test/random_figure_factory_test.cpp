@@ -6,6 +6,7 @@
 #include <map>
 #include <numbers>
 #include <set>
+#include <memory>
 
 constexpr unsigned SAMPLE_SIZE = 30000;
 constexpr double MIN_PARAM_VALUE = 1.0;
@@ -30,7 +31,7 @@ ParsedFigure parse(const std::string& representation) {
 TEST_CASE("RandomFigureFactory: creates only the known figure types", "[random_factory]") {
 	RandomFigureFactory factory;
 	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
-		Figure* figure = factory.create();
+		std::unique_ptr<Figure> figure(factory.create());
 		std::string name = parse(figure->toString()).name;
 		REQUIRE((name == "triangle" || name == "circle" || name == "rectangle"));
 	}
@@ -42,7 +43,7 @@ TEST_CASE("RandomFigureFactory: figures have the right number of parameters", "[
 		{"triangle", 3}, {"circle", 1}, {"rectangle", 2}
 	};
 	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
-		Figure* figure = factory.create();
+		std::unique_ptr<Figure> figure(factory.create());
 		ParsedFigure parsed = parse(figure->toString());
 		REQUIRE(figureParamsCount[parsed.name] == parsed.params.size());
 	}
@@ -51,7 +52,7 @@ TEST_CASE("RandomFigureFactory: figures have the right number of parameters", "[
 TEST_CASE("RandomFigureFactory: parameters are within the expected range", "[random_factory]") {
 	RandomFigureFactory factory;
 	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
-		Figure* figure = factory.create();
+		std::unique_ptr<Figure> figure(factory.create());
 		ParsedFigure parsed = parse(figure->toString());
 		for (double param : parsed.params) {
 			REQUIRE(param <= MAX_PARAM_VALUE);
@@ -64,7 +65,7 @@ TEST_CASE("RandomFigureFactory: perimeters are within the expected range", "[ran
 	RandomFigureFactory factory;
 
 	for (int i = 0; i < SAMPLE_SIZE; ++i) {
-		Figure* figure(factory.create());
+		std::unique_ptr<Figure> figure(factory.create());
 		std::string name = parse(figure->toString()).name;
 		double perimeter = figure->perimeter();
 
@@ -86,7 +87,7 @@ TEST_CASE("RandomFigureFactory: all figure types are created roughly equally oft
 	std::map<std::string, int> counts;
 
 	for (int i = 0; i < SAMPLE_SIZE; ++i) {
-		Figure* figure(factory.create());
+		std::unique_ptr<Figure> figure(factory.create());
 		++counts[parse(figure->toString()).name];
 	}
 
@@ -103,7 +104,7 @@ TEST_CASE("RandomFigureFactory: successive figures are not all the same", "[rand
 	std::set<std::string> distinct;
 
 	for (int i = 0; i < 100; ++i) {
-		Figure* figure(factory.create());
+		std::unique_ptr<Figure> figure(factory.create());
 		distinct.insert(figure->toString());
 	}
 
