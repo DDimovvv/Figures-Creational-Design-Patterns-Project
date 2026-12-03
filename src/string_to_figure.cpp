@@ -5,31 +5,33 @@
 #include "circle.h"
 #include "rectangle.h"
 
-double readDouble(std::istringstream& iss, std::string name) {
-	std::string token;
-	if (!(iss >> token)) {
-		throw std::invalid_argument("missing parameter: " + name);
-	}
-	
-	std::size_t pos = 0;
-	double value = 0;
-	try {
-		value = std::stod(token, &pos);
-	}
-	catch (const std::exception&) {
-		throw std::invalid_argument("bad number format: " + token);
+namespace {
+	double readDouble(std::istringstream& iss, std::string name) {
+		std::string token;
+		if (!(iss >> token)) {
+			throw std::invalid_argument("missing parameter: " + name);
+		}
+
+		std::size_t pos = 0;
+		double value = 0;
+		try {
+			value = std::stod(token, &pos);
+		}
+		catch (const std::exception&) {
+			throw std::invalid_argument("bad number format: " + token);
+		}
+
+		if (pos != token.size()) {
+			throw std::invalid_argument("bad number format: " + token);
+		}
+		return value;
 	}
 
-	if (pos != token.size()) {
-		throw std::invalid_argument("bad number format: " + token);
-	}
-	return value;
-}
-
-void excpectNoParameters(std::istringstream& iss){
-	std::string excess;
-	if (iss >> excess) {
-		throw std::invalid_argument("too many parameters");
+	void excpectNoParameters(std::istringstream& iss) {
+		std::string excess;
+		if (iss >> excess) {
+			throw std::invalid_argument("too many parameters");
+		}
 	}
 }
 
@@ -59,5 +61,5 @@ Figure* StringToFigure::createFrom(const std::string& str) {
 		return new Rectangle(a, b);
 	}
 
-	throw std::invalid_argument("unknown figure" + name);
+	throw std::invalid_argument("unknown figure " + name);
 }

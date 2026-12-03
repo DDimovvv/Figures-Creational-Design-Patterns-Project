@@ -10,9 +10,9 @@ RandomFigureFactory::RandomFigureFactory() : gen(std::random_device{}()) {};
 
 Figure* RandomFigureFactory::create() 
 {
-	std::uniform_int_distribution<unsigned> figuresRange(1, 3);
+	std::uniform_int_distribution<std::size_t> figuresRange(1, 3);
 	std::uniform_real_distribution<double> paramRange(1.0, 100.0);
-	unsigned num = figuresRange(gen);
+	std::size_t num = figuresRange(gen);
 	switch (num) {
 	case 1: 
 		{

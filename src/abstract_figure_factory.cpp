@@ -1,5 +1,4 @@
 #include "abstract_figure_factory.h"
-#include "figure_factory.h"
 #include "random_figure_factory.h"
 #include "stream_figure_factory.h"
 #include <iostream>

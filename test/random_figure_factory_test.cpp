@@ -8,7 +8,7 @@
 #include <set>
 #include <memory>
 
-constexpr unsigned SAMPLE_SIZE = 30000;
+constexpr std::size_t SAMPLE_SIZE = 30000;
 constexpr double MIN_PARAM_VALUE = 1.0;
 constexpr double MAX_PARAM_VALUE = 100.0;
 
@@ -30,7 +30,7 @@ ParsedFigure parse(const std::string& representation) {
 
 TEST_CASE("RandomFigureFactory: creates only the known figure types", "[random_factory]") {
 	RandomFigureFactory factory;
-	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
+	for (std::size_t i = 0; i < SAMPLE_SIZE; ++i) {
 		std::unique_ptr<Figure> figure(factory.create());
 		std::string name = parse(figure->toString()).name;
 		REQUIRE((name == "triangle" || name == "circle" || name == "rectangle"));
@@ -39,10 +39,10 @@ TEST_CASE("RandomFigureFactory: creates only the known figure types", "[random_f
 
 TEST_CASE("RandomFigureFactory: figures have the right number of parameters", "[random_factory]") {
 	RandomFigureFactory factory;
-	std::map<std::string, unsigned> figureParamsCount = {
+	std::map<std::string, std::size_t> figureParamsCount = {
 		{"triangle", 3}, {"circle", 1}, {"rectangle", 2}
 	};
-	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
+	for (std::size_t i = 0; i < SAMPLE_SIZE; ++i) {
 		std::unique_ptr<Figure> figure(factory.create());
 		ParsedFigure parsed = parse(figure->toString());
 		REQUIRE(figureParamsCount[parsed.name] == parsed.params.size());
@@ -51,7 +51,7 @@ TEST_CASE("RandomFigureFactory: figures have the right number of parameters", "[
 
 TEST_CASE("RandomFigureFactory: parameters are within the expected range", "[random_factory]") {
 	RandomFigureFactory factory;
-	for (unsigned i = 0; i < SAMPLE_SIZE; ++i) {
+	for (std::size_t i = 0; i < SAMPLE_SIZE; ++i) {
 		std::unique_ptr<Figure> figure(factory.create());
 		ParsedFigure parsed = parse(figure->toString());
 		for (double param : parsed.params) {
