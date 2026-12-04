@@ -24,7 +24,7 @@ StreamFigureFactory::StreamFigureFactory(std::unique_ptr<std::istream> isData)
 	}
 }
 
-Figure* StreamFigureFactory::create() {
+std::unique_ptr <Figure> StreamFigureFactory::create() {
 	std::string representation;
 	if (!(std::getline(is, representation))) {
 		throw std::runtime_error("invalid stream state");

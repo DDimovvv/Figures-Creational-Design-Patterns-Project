@@ -9,7 +9,7 @@ class StreamFigureFactory : public FigureFactory {
 public:
 	explicit StreamFigureFactory(std::istream& isData);
 	explicit StreamFigureFactory(std::unique_ptr<std::istream>);
-	virtual Figure* create() override;
+	virtual std::unique_ptr<Figure> create() override;
 private:
 	std::unique_ptr<std::istream> owned;
 	std::istream& is;

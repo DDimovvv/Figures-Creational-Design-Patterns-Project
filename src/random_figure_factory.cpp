@@ -8,7 +8,7 @@
 
 RandomFigureFactory::RandomFigureFactory() : gen(std::random_device{}()) {};
 
-Figure* RandomFigureFactory::create() 
+std::unique_ptr<Figure> RandomFigureFactory::create() 
 {
 	std::uniform_int_distribution<std::size_t> figuresRange(1, 3);
 	std::uniform_real_distribution<double> paramRange(1.0, 100.0);
@@ -23,18 +23,18 @@ Figure* RandomFigureFactory::create()
 			double high = std::min(100.0, a + b - 0.01);
 			std::uniform_real_distribution<double> third(low, high);
 			double c = third(gen);
-			return new Triangle(a, b, c);
+			return std::make_unique<Triangle>(a, b, c);
 		}
 	case 2:
 		{
 			double r = paramRange(gen);
-			return new Circle(r);
+			return std::make_unique<Circle>(r);
 		}
 	case 3:
 		{
 			double a = paramRange(gen);
 			double b = paramRange(gen);
-			return new Rectangle(a, b);
+			return std::make_unique<Rectangle>(a, b);
 		}
 	default:
 		throw std::logic_error("unexpected figure type");

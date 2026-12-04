@@ -35,7 +35,7 @@ namespace {
 	}
 }
 
-Figure* StringToFigure::createFrom(const std::string& str) {
+std::unique_ptr<Figure> StringToFigure::createFrom(const std::string& str) {
 	std::istringstream iss(str);
 	std::string name;
 	if (!(iss >> name)) {
@@ -47,18 +47,18 @@ Figure* StringToFigure::createFrom(const std::string& str) {
 		double b = readDouble(iss, "side b");
 		double c = readDouble(iss, "side c");
 		excpectNoParameters(iss);
-		return new Triangle(a, b, c);
+		return std::make_unique<Triangle>(a, b, c);
 	}
 	if (name == "circle") {
 		double r = readDouble(iss, "radius");
 		excpectNoParameters(iss);
-		return new Circle(r);
+		return std::make_unique<Circle>(r);
 	}
 	if (name == "rectangle") {
 		double a = readDouble(iss, "side a");
 		double b = readDouble(iss, "side b");
 		excpectNoParameters(iss);
-		return new Rectangle(a, b);
+		return std::make_unique<Rectangle>(a, b);
 	}
 
 	throw std::invalid_argument("unknown figure " + name);
