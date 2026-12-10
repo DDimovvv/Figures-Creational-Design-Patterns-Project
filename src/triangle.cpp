@@ -1,5 +1,6 @@
 #include "triangle.h"
 #include "validation.h"
+#include "figure_register.h"
 #include <stdexcept>
 #include <sstream>
 
@@ -27,4 +28,13 @@ std::string Triangle::toString() const {
 
 Figure* Triangle::clone() const {
     return new Triangle(*this);
+}
+
+namespace {
+    [[maybe_unused]] const bool registered = FigureRegister::instance().add(
+        "triangle",
+        3,
+        [](const std::vector<double>& params) {
+            return std::make_unique<Triangle>(params[0], params[1], params[2]);
+        });
 }

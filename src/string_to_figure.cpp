@@ -4,12 +4,13 @@
 #include "triangle.h"
 #include "circle.h"
 #include "rectangle.h"
+#include "figure_register.h"
 
 namespace {
-	double readDouble(std::istringstream& iss, std::string name) {
+	double readDouble(std::istringstream& iss) {
 		std::string token;
 		if (!(iss >> token)) {
-			throw std::invalid_argument("missing parameter: " + name);
+			throw std::invalid_argument("missing parameter");
 		}
 
 		std::size_t pos = 0;
@@ -42,24 +43,12 @@ std::unique_ptr<Figure> StringToFigure::createFrom(const std::string& str) {
 		throw std::invalid_argument("Empty representation");
 	}
 
-	if (name == "triangle") {
-		double a = readDouble(iss, "side a");
-		double b = readDouble(iss, "side b");
-		double c = readDouble(iss, "side c");
-		excpectNoParameters(iss);
-		return std::make_unique<Triangle>(a, b, c);
-	}
-	if (name == "circle") {
-		double r = readDouble(iss, "radius");
-		excpectNoParameters(iss);
-		return std::make_unique<Circle>(r);
-	}
-	if (name == "rectangle") {
-		double a = readDouble(iss, "side a");
-		double b = readDouble(iss, "side b");
-		excpectNoParameters(iss);
-		return std::make_unique<Rectangle>(a, b);
-	}
+	const auto& entry = FigureRegister::instance().get(name);
 
-	throw std::invalid_argument("unknown figure " + name);
+	std::vector<double> params;
+	for (size_t i = 0; i < entry.paramCount; ++i) {
+		params.push_back(readDouble(iss));
+	}
+	excpectNoParameters(iss);
+	return entry.create(params);
 }

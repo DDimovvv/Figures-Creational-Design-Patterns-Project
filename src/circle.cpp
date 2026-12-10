@@ -1,7 +1,9 @@
 #include "circle.h"
 #include "validation.h"
+#include "figure_register.h"
 #include <numbers>
 #include <sstream>
+
 
 Circle::Circle(double rData) : r(rData) {
     validation::requirePositive(r, "radius");
@@ -21,4 +23,13 @@ std::string Circle::toString() const {
 
 Figure* Circle::clone() const {
     return new Circle(*this);
+}
+
+namespace {
+    [[maybe_unused]] const bool registered = FigureRegister::instance().add(
+        "circle",
+        1,
+        [](const std::vector<double>& params) {
+            return std::make_unique<Circle>(params[0]);
+        });
 }

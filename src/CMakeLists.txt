@@ -1,5 +1,5 @@
 #Static library
-add_library(figures_lib STATIC)
+add_library(figures_lib OBJECT)
 
 set_target_properties(figures_lib PROPERTIES OUTPUT_NAME "figures_lib")
 
@@ -15,6 +15,7 @@ target_sources(
         "stream_figure_factory.cpp"
         "abstract_figure_factory.cpp"
         "figure_list.cpp"
+        "figure_register.cpp"
     PUBLIC
         "validation.h"
         "string_convertible.h"
@@ -29,6 +30,7 @@ target_sources(
         "stream_figure_factory.h"
         "abstract_figure_factory.h"
         "figure_list.h"
+        "figure_register.h"
 )
 
 target_link_libraries(

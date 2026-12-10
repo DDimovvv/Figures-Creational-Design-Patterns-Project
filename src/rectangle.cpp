@@ -1,5 +1,6 @@
 #include "rectangle.h"
 #include "validation.h"
+#include "figure_register.h"
 #include <string>
 #include <sstream>
 
@@ -22,4 +23,13 @@ std::string Rectangle::toString() const {
 
 Figure* Rectangle::clone() const {
     return new Rectangle(*this);
+}
+
+namespace {
+    [[maybe_unused]] const bool registered = FigureRegister::instance().add(
+        "rectangle",
+        2,
+        [](const std::vector<double>& params) {
+            return std::make_unique<Rectangle>(params[0], params[1]);
+        });
 }
