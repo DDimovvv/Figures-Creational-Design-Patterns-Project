@@ -26,8 +26,9 @@ public:
 		std::ofstream out(path);
 		out << content;
 	}
+	TempFile(const TempFile&) = delete;
+	TempFile& operator=(const TempFile&) = delete;
 	~TempFile() { std::filesystem::remove(path); }
-	std::string str() const { return path.string(); }
 private:
 	std::filesystem::path path;
 };
